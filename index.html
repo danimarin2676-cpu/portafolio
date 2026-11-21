@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Portafolio profesional de Daniel Marín, estudiante de Administración Tecnológica del ITM.">
+
+    <title>Daniel Marín | Portafolio Profesional</title>
+
+    <!-- Biblioteca para generar PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #e8f5ee;
+            color: #263247;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #064e3b;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #6ee7b7;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #6ee7b7;
+        }
+
+        .hero {
+            min-height: 450px;
+            background: linear-gradient(135deg, #064e3b, #059669);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .profile-circle {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            background: #6ee7b7;
+            color: #064e3b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            border: 4px solid white;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            color: #a7f3d0;
+            font-size: 21px;
+            font-weight: 500;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin-top: 18px;
+            color: #ecfdf5;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #6ee7b7;
+            color: #064e3b;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .button:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        /* BOTON DE DESCARGA PDF */
+
+        .download-container {
+            text-align: center;
+            padding: 25px 15px;
+            background: #d1fae5;
+        }
+
+        .download-button {
+            background: #047857;
+            color: white;
+            padding: 15px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+        }
+
+        .download-button:hover {
+            background: #064e3b;
+            transform: translateY(-3px);
+        }
+
+        .download-button:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        section {
+            padding: 65px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #064e3b;
+            font-size: 29px;
+            margin-bottom: 35px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 55px;
+            height: 4px;
+            background: #10b981;
+            margin: 10px auto;
+            border-radius: 5px;
+        }
+
+        .about {
+            max-width: 950px;
+            margin: auto;
+            text-align: justify;
+            font-size: 17px;
+            color: #526078;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 5px solid #10b981;
+        }
+
+        .about p {
+            margin-bottom: 18px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            border-top: 4px solid #10b981;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #047857;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #667085;
+            margin-bottom: 8px;
+        }
+
+        .contact {
+            background: #d1fae5;
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .contact-info p {
+            margin: 15px 0;
+            font-size: 17px;
+        }
+
+        .contact-info a {
+            color: #047857;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #064e3b;
+            color: #d1fae5;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        /* ESTILOS PARA LA VERSION PDF */
+
+        @media print {
+            body {
+                background: white;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            section {
+                padding: 45px 7%;
+            }
+
+            .about {
+                padding: 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- CONTENIDO COMPLETO DEL PORTAFOLIO -->
+    <div id="contenido-pdf">
+
+        <!-- ENCABEZADO -->
+        <header>
+
+            <div class="logo">DM | PORTAFOLIO</div>
+
+            <nav>
+                <a href="#inicio">Inicio</a>
+                <a href="#sobre-mi">Sobre mí</a>
+                <a href="#formacion">Formación</a>
+                <a href="#experiencia">Experiencia</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+
+        </header>
+
+        <!-- PRESENTACION -->
+        <section class="hero" id="inicio">
+
+            <div class="profile-circle">DM</div>
+
+            <h1>Daniel Marín</h1>
+
+            <h2>Administrador Tecnológico</h2>
+
+            <p>
+                Estudiante de sexto semestre de Administración Tecnológica
+                en el Instituto Tecnológico Metropolitano (ITM),
+                con experiencia en análisis de costos y presupuestos.
+            </p>
+
+            <a href="#sobre-mi" class="button">
+                Conoce mi perfil
+            </a>
+
+        </section>
+
+        <!-- PERFIL PROFESIONAL -->
+        <section id="sobre-mi">
+
+            <h2 class="section-title">Perfil profesional</h2>
+
+            <div class="about">
+
+                <p>
+                    Soy Daniel Marín, estudiante de sexto semestre de
+                    Administración Tecnológica en el Instituto Tecnológico
+                    Metropolitano (ITM).
+                </p>
+
+                <p>
+                    El administrador tecnológico es un ciudadano global que
+                    cuenta con formación integral, con cualidades éticas y
+                    de autonomía para su desarrollo profesional, con capacidad
+                    para planear, organizar, dirigir, controlar y evaluar los
+                    procesos de gestión del conocimiento, tecnología e
+                    innovación, alineándolos con la estrategia para el logro
+                    de los objetivos de las organizaciones en las que
+                    interviene, lo cual le permite tomar decisiones en
+                    contextos complejos, dinámicos e inciertos.
+                </p>
+
+                <p>
+                    Cuento con experiencia laboral como analista de costos
+                    y presupuestos en Flamingo, fortaleciendo mis conocimientos
+                    en análisis de información y gestión empresarial.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FORMACION ACADEMICA -->
+        <section id="formacion">
+
+            <h2 class="section-title">Formación académica</h2>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Administración Tecnológica</h3>
+
+                    <p><strong>Institución:</strong> ITM</p>
+
+                    <p><strong>Semestre:</strong> Sexto semestre</p>
+
+                    <p>
+                        Formación orientada a la administración,
+                        tecnología, gestión empresarial e innovación.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EXPERIENCIA LABORAL -->
+        <section id="experiencia">
+
+            <h2 class="section-title">Experiencia laboral</h2>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Analista de Costos y Presupuestos</h3>
+
+                    <p><strong>Empresa:</strong> Flamingo</p>
+
+                    <p><strong>Área:</strong> Costos y presupuestos</p>
+
+                    <p>
+                        Experiencia en procesos de análisis de costos,
+                        seguimiento presupuestal y apoyo a la gestión
+                        de información para la toma de decisiones.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="contact" id="contacto">
+
+            <h2 class="section-title">Contacto</h2>
+
+            <div class="contact-info">
+
+                <p>
+                    <strong>Nombre:</strong> Daniel Marín
+                </p>
+
+                <p>
+                    <strong>Perfil:</strong> Administrador Tecnológico
+                </p>
+
+                <p>
+                    <strong>Correo electrónico:</strong>
+                    <a href="mailto:josemarin1120348correo.itm.edu.co">
+                        josemarin1120348correo.itm.edu.co
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Ubicación:</strong> Medellín, Colombia
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- PIE DE PAGINA -->
+        <footer>
+
+            <p>
+                © 2026 Daniel Marín - Portafolio Profesional
+            </p>
+
+            <p>
+                Administración Tecnológica | ITM
+            </p>
+
+        </footer>
+
+    </div>
+
+    <!-- BOTON DESCARGA PDF -->
+    <div class="download-container" id="zona-descarga">
+
+        <button
+            class="download-button"
+            id="botonPDF"
+            onclick="descargarPDF()">
+
+            ↓ Descargar portafolio en PDF
+
+        </button>
+
+        <p style="margin-top: 10px; color: #047857; font-size: 13px;">
+            Descarga tu portafolio profesional en formato PDF.
+        </p>
+
+    </div>
+
+    <!-- FUNCION JAVASCRIPT PARA GENERAR PDF -->
+    <script>
+
+        function descargarPDF() {
+
+            const contenido = document.getElementById("contenido-pdf");
+            const boton = document.getElementById("botonPDF");
+
+            boton.disabled = true;
+            boton.innerText = "Generando PDF...";
+
+            const opciones = {
+
+                margin: [10, 8, 10, 8],
+
+                filename: 'Portafolio_Daniel_Marin.pdf',
+
+                image: {
+                    type: 'jpeg',
+                    quality: 0.98
+                },
+
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#ffffff',
+                    scrollY: 0
+                },
+
+                jsPDF: {
+                    unit: 'mm',
+                    format: 'a4',
+                    orientation: 'portrait'
+                },
+
+                pagebreak: {
+                    mode: ['css', 'legacy'],
+                    avoid: ['.card', '.about']
+                }
+
+            };
+
+            html2pdf()
+                .set(opciones)
+                .from(contenido)
+                .save()
+                .then(() => {
+                    boton.disabled = false;
+                    boton.innerText = "↓ Descargar portafolio en PDF";
+                })
+                .catch((error) => {
+                    console.error("Error al generar el PDF:", error);
+                    boton.disabled = false;
+                    boton.innerText = "↓ Descargar portafolio en PDF";
+                    alert("No fue posible generar el PDF. Verifica tu conexión a Internet e inténtalo nuevamente.");
+                });
+
+        }
+
+    </script>
+
+</body>
+</html>
