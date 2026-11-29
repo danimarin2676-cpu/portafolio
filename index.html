@@ -79,20 +79,22 @@
         }
 
         .profile-circle {
-            width: 125px;
-            height: 125px;
-            border-radius: 50%;
-            background: #e50914;
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 38px;
-            font-weight: bold;
-            margin-bottom: 25px;
-            border: 4px solid white;
-            box-shadow: 0 0 25px rgba(229, 9, 20, 0.8);
-        }
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 25px;
+    border: 4px solid #e50914;
+    box-shadow: 0 0 25px rgba(229, 9, 20, 0.8);
+}
+
+.profile-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
 
         .hero h1 {
             font-size: 42px;
@@ -351,7 +353,9 @@
 
         <section class="hero" id="inicio">
 
-            <div class="profile-circle">JDM</div>
+            <div class="profile-circle">
+    <img src="perfil.jpg" alt="Fotografía de Jose Daniel Marín Lopez">
+</div>
 
             <h1>Jose Daniel Marín Lopez</h1>
 
